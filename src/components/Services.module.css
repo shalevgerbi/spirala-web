@@ -1,103 +1,62 @@
 .services {
-  padding: clamp(40px, 8vw, 100px) clamp(15px, 5vw, 20px);
-  background: linear-gradient(to bottom, #f9f5ff, #ffffff);
-  min-height: auto;
+  padding: clamp(64px, 9vw, 110px) 20px;
+  background:
+    radial-gradient(520px 380px at 8% 0%, rgba(233, 188, 199, 0.35), transparent 65%),
+    linear-gradient(180deg, var(--cream) 0%, var(--blush) 130%);
 }
 
 .container {
-  max-width: 1400px;
+  max-width: 1180px;
   margin: 0 auto;
 }
 
 .header {
+  max-width: 640px;
+  margin: 0 auto clamp(40px, 6vw, 60px);
   text-align: center;
-  margin-bottom: clamp(40px, 6vw, 60px);
-  animation: fadeIn 0.8s ease-out;
 }
 
 .header h2 {
-  font-size: clamp(28px, 5.5vw, 48px);
+  margin: 18px 0 12px;
+  font-size: clamp(2rem, 4.5vw, 3rem);
   font-weight: 800;
-  color: #6d28d9;
-  margin: 0 0 clamp(12px, 2vw, 15px) 0;
+  line-height: 1.25;
+  color: var(--plum);
 }
 
-.header p {
-  font-size: clamp(14px, 3vw, 20px);
-  color: #6b7280;
-  margin: 0;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.header p:last-child {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--plum-soft);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: clamp(20px, 3vw, 30px);
-  animation: fadeIn 1s ease-out 0.2s both;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
 }
 
-/* Mobile: 320px - 480px */
-@media (max-width: 480px) {
-  .services {
-    padding: 30px 15px;
+.grid > :first-child {
+  grid-column: span 2;
+}
+
+@media (max-width: 1020px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .header {
-    margin-bottom: 30px;
+  .grid > :first-child {
+    grid-column: span 2;
   }
+}
 
+@media (max-width: 640px) {
   .grid {
     grid-template-columns: 1fr;
-    gap: 20px;
-  }
-}
-
-/* Tablet: 481px - 768px */
-@media (min-width: 481px) and (max-width: 768px) {
-  .services {
-    padding: 50px 20px;
   }
 
-  .header {
-    margin-bottom: 40px;
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
-}
-
-/* iPad: 769px - 1024px */
-@media (min-width: 769px) and (max-width: 1024px) {
-  .services {
-    padding: 70px 20px;
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-  }
-}
-
-/* Desktop: 1025px and above */
-@media (min-width: 1025px) {
-  .services {
-    padding: 100px 20px;
-  }
-
-  .grid {
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 30px;
+  .grid > :first-child {
+    grid-column: span 1;
   }
 }

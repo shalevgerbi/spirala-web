@@ -1,15 +1,13 @@
-"use client";
-
-import ServiceCard from "./ServiceCard";
+import ServiceCard, { type Service } from "./ServiceCard";
 import styles from "./Services.module.css";
 
-const services = [
+const services: Service[] = [
   {
     id: 1,
     title: "בתנועה והנאה",
     subtitle: "סדנאות התפתחות",
     description:
-      "6 מפגשים - קבוצה קטנה - יחס אישי. במושב בלב השרון. בתקופת ההחלמה וההתאוששות מהלידה, לפעמים כל מה שאמא צריכה- זה לפגוש אמא כמוה. ואם אפשר כמה אמהות. שיבינו את המבט, את העייפות, את ההתרגשות מכל צעד קטן.",
+      "6 מפגשים - קבוצה קטנה - יחס אישי. במושב בלב השרון. בתקופת ההחלמה וההתאוששות מהלידה, לפעמים כל מה שאמא צריכה - זה לפגוש אמא כמוה. ואם אפשר כמה אמהות. שיבינו את המבט, את העייפות, את ההתרגשות מכל צעד קטן.",
     benefits: [
       "משחקים קטנים וקלילים שאפשר לעשות בכל רגע ביום",
       "מידע מקצועי על השלב ההתפתחותי",
@@ -19,7 +17,8 @@ const services = [
     ],
     buttonText: "להרשמה לסדנה הקרובה",
     whatsappMessage: "היי, אשמח להירשם לסדנה הקרובה",
-    icon: "👶"
+    icon: "👶",
+    featured: true
   },
   {
     id: 2,
@@ -70,7 +69,7 @@ const services = [
     id: 5,
     title: "סיפור חברתי מותאם",
     description:
-      "יצירת סיפור חברתי ייעודי ומעוצב לילד שלכם, כדי להכין אותו לשינויים כמו כניסה לגן, פרידה מחיתולים, מעבר דירה, לידה של אח\\ות ועוד.",
+      "יצירת סיפור חברתי ייעודי ומעוצב לילד שלכם, כדי להכין אותו לשינויים כמו כניסה לגן, פרידה מחיתולים, מעבר דירה, לידה של אח/ות ועוד.",
     benefits: [
       "סיפור מותאם אישית לתינוק שלך",
       "הכנה לשינויים חיים",
@@ -85,10 +84,11 @@ const services = [
 
 export default function Services() {
   return (
-    <section className={styles.services} id="services">
+    <section className={styles.services} id="services" aria-labelledby="services-title">
       <div className={styles.container}>
         <div className={styles.header}>
-          <h2>כאן מתחילים</h2>
+          <p className="eyebrow">סדנאות והדרכות</p>
+          <h2 id="services-title">כאן מתחילים</h2>
           <p>כל שירות מותאם בדיוק לצרכים שלך וההורות שלך</p>
         </div>
 

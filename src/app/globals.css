@@ -1,18 +1,24 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --primary: #a72c9a;
-  --primary-dark: #a72c9a;
-  --primary-light: #a72c9a;
-  --text-secondary: #6b7280;
-  --text-tertiary: #5b6b82;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --cream: #fffaf3;
+  --cream-deep: #fdf1e4;
+  --blush: #f9e7e1;
+  --rose: #e9bcc7;
+  --sage: #ddebe1;
+  --sage-dark: #38604c;
+  --plum: #40263c;
+  --plum-soft: #6d4c64;
+  --primary: #93387f;
+  --primary-dark: #742a64;
+  --primary-soft: #f7e4f2;
+  --border: #eedbe4;
+  --whatsapp: #0f7a4d;
+  --whatsapp-dark: #0b623d;
+  --background: var(--cream);
+  --foreground: var(--plum);
+  --shadow-soft: 0 18px 45px rgba(96, 47, 85, 0.12);
+  --shadow-card: 0 10px 30px rgba(96, 47, 85, 0.09);
+  --radius-lg: 28px;
+  --radius-md: 20px;
 }
 
 html {
@@ -21,31 +27,6 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-size: 16px;
-}
-
-/* Responsive font sizing */
-@media (max-width: 480px) {
-  html {
-    font-size: 14px;
-  }
-}
-
-@media (min-width: 481px) and (max-width: 768px) {
-  html {
-    font-size: 15px;
-  }
-}
-
-@media (min-width: 769px) and (max-width: 1024px) {
-  html {
-    font-size: 15px;
-  }
-}
-
-@media (min-width: 1025px) {
-  html {
-    font-size: 16px;
-  }
 }
 
 html,
@@ -64,9 +45,8 @@ body {
   flex-direction: column;
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-rubik), var(--font-assistant), sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-rubik), var(--font-assistant), "Segoe UI", sans-serif;
+  line-height: 1.6;
 }
 
 * {
@@ -91,8 +71,120 @@ img {
   display: block;
 }
 
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--rose);
+  color: var(--plum);
+}
+
+/* Skip link - visible only on keyboard focus */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  right: 16px;
+  z-index: 2000;
+  padding: 12px 20px;
+  border-radius: 0 0 14px 14px;
+  background: var(--plum);
+  color: #ffffff;
+  font-weight: 700;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  top: 0;
+  outline-color: #ffffff;
+}
+
+/* Shared building blocks */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--primary-dark);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-whatsapp {
+  background: var(--whatsapp);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(15, 122, 77, 0.28);
+}
+
+.btn-whatsapp:hover {
+  background: var(--whatsapp-dark);
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(147, 56, 127, 0.28);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--primary-dark);
+  border: 2px solid var(--rose);
+}
+
+.btn-secondary:hover {
+  background: #ffffff;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Accessibility widget hooks - class names are toggled by AccessibilityWidget */
 html.accessibility-largeText {
-  font-size: 18px;
+  font-size: 19px;
 }
 
 html.accessibility-readableFont body,
@@ -135,10 +227,4 @@ html.accessibility-highlightLinks a {
 html.accessibility-keyboardNavigation :focus-visible {
   outline: 4px solid #005fcc !important;
   outline-offset: 4px;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
 }

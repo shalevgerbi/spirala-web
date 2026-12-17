@@ -67,7 +67,7 @@ export default function AccessibilityWidget() {
       {isOpen && (
         <section id="accessibility-panel" className={styles.panel} aria-label="אפשרויות נגישות">
           <div className={styles.panelHeader}>
-            <h2>אפשרויות נגישות</h2>
+            <p className={styles.panelTitle}>אפשרויות נגישות</p>
             <button
               type="button"
               className={styles.closeButton}
@@ -107,7 +107,7 @@ export default function AccessibilityWidget() {
         onClick={() => setIsOpen((open) => !open)}
         aria-expanded={isOpen}
         aria-controls="accessibility-panel"
-        aria-label="פתיחת אפשרויות נגישות"
+        aria-label={isOpen ? "סגירת אפשרויות נגישות" : "פתיחת אפשרויות נגישות"}
         title="אפשרויות נגישות"
       >
         <svg className={styles.personIcon} viewBox="0 0 48 48" aria-hidden="true">

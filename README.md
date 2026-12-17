@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ספירלה - Spirala
 
-## Getting Started
+אתר תדמית בעברית (RTL) של ספיר ג׳רבי - מדריכת התפתחות תינוקות בגילאי 0-2
+ויועצת שינה בגישה הוליסטית. האתר מציג את סדנאות ההתפתחות, הפגישות
+הפרטניות וייעוץ השינה, ומפנה ליצירת קשר בוואטסאפ, באינסטגרם ובדוא״ל.
 
-First, run the development server:
+בנוי ב-Next.js (App Router) עם TypeScript ו-CSS Modules.
+
+## הרצה מקומית
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+האתר יעלה בכתובת http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## בדיקות ובנייה
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+npm run start   # הרצת גרסת הייצור אחרי build
+```
 
-## Learn More
+## מבנה הפרויקט
 
-To learn more about Next.js, take a look at the following resources:
+- `src/app/page.tsx` - דף הבית (מחבר את כל המקטעים)
+- `src/app/layout.tsx` - גופנים (Rubik ו-Assistant, עברית), מטא-דאטה ו-SEO
+- `src/app/globals.css` - צבעי המותג, כפתורים משותפים והגדרות הנגישות
+- `src/app/accessibility/page.tsx` - הצהרת נגישות
+- `src/app/site-terms/page.tsx` - תקנון האתר ומדיניות פרטיות
+- `src/components/` - רכיבי האתר, כל רכיב עם קובץ CSS Module משלו
+- `src/lib/site.ts` - פרטי הקשר (וואטסאפ, אינסטגרם, דוא״ל) במקום אחד
+- `public/` - תמונות ולוגו
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## איפה עורכים תוכן
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **שירותים וסדנאות** (כותרות, תיאורים, יתרונות והודעות וואטסאפ):
+  מערך `services` בקובץ `src/components/Services.tsx`
+- **אודות ספיר**: `src/components/AboutMe.tsx`
+- **כותרת ראשית ופתיח**: `src/components/HeroSection.tsx`
+- **תמונות בגלריה**: `src/components/Gallery.tsx` (הקבצים עצמם ב-`public/`)
+- **פרטי קשר**: `src/lib/site.ts` - שינוי שם מעדכן את כל האתר
+- **צבעים ועיצוב כללי**: משתני ה-CSS בראש `src/app/globals.css`
+- **טקסטים משפטיים**: `src/app/accessibility/page.tsx` ו-`src/app/site-terms/page.tsx`
 
-## Deploy on Vercel
+## נגישות
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+האתר כולל קישור דילוג לתוכן, ניווט מקלדת עם הדגשת מיקוד, תוויות ARIA
+בעברית, כיבוד `prefers-reduced-motion`, ותפריט נגישות צף (הגדלת טקסט,
+גופן קריא, ניגודיות גבוהה, גווני אפור, עצירת אנימציות, הדגשת קישורים
+והדגשת מיקוד מקלדת).

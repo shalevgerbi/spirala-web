@@ -1,55 +1,59 @@
-"use client";
-
+import { whatsappLink } from "@/lib/site";
 import styles from "./ServiceCard.module.css";
 
-interface ServiceCardProps {
-  service: {
-    id: number;
-    title: string;
-    subtitle?: string;
-    description: string;
-    benefits: string[];
-    buttonText: string;
-    whatsappMessage: string;
-    icon: string;
-  };
+export interface Service {
+  id: number;
+  title: string;
+  subtitle?: string;
+  description: string;
+  benefits: string[];
+  buttonText: string;
+  whatsappMessage: string;
+  icon: string;
+  featured?: boolean;
 }
 
-export default function ServiceCard({ service }: ServiceCardProps) {
-  const handleWhatsApp = () => {
-    const message = encodeURIComponent(service.whatsappMessage);
-    window.open(`https://wa.me/+972522215609?text=${message}`, "_blank");
-  };
-
+export default function ServiceCard({ service }: { service: Service }) {
   return (
-    <div className={styles.card}>
-      <div className={styles.iconContainer}>
-        <span className={styles.icon}>{service.icon}</span>
+    <article
+      className={`${styles.card} ${service.featured ? styles.featured : ""}`}
+      aria-labelledby={`service-${service.id}-title`}
+    >
+      <div className={styles.topRow}>
+        <span className={styles.iconCircle} aria-hidden="true">
+          {service.icon}
+        </span>
+        {service.featured && <span className={styles.badge}>סדנת התפתחות</span>}
       </div>
 
-      <div className={styles.content}>
-        <h3 className={styles.title}>{service.title}</h3>
-        {service.subtitle && (
-          <p className={styles.subtitle}>{service.subtitle}</p>
-        )}
+      <h3 id={`service-${service.id}-title`} className={styles.title}>
+        {service.title}
+      </h3>
+      {service.subtitle && <p className={styles.subtitle}>{service.subtitle}</p>}
 
-        <p className={styles.description}>{service.description}</p>
+      <p className={styles.description}>{service.description}</p>
 
-        {service.benefits.length > 0 && (
-          <div className={styles.benefits}>
-            <h4>מה תקבלי בשירות?</h4>
-            <ul>
-              {service.benefits.map((benefit, index) => (
-                <li key={index}>{benefit}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
+      {service.benefits.length > 0 && (
+        <div className={styles.benefits}>
+          <h4>מה תקבלי בשירות?</h4>
+          <ul>
+            {service.benefits.map((benefit) => (
+              <li key={benefit}>{benefit}</li>
+            ))}
+          </ul>
+        </div>
+      )}
 
-      <button className={styles.button} onClick={handleWhatsApp}>
+      <a
+        className={styles.button}
+        href={whatsappLink(service.whatsappMessage)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${service.buttonText} - ${service.title}, בוואטסאפ (נפתח בחלון חדש)`}
+      >
         {service.buttonText}
-      </button>
-    </div>
+        <span aria-hidden="true">←</span>
+      </a>
+    </article>
   );
 }

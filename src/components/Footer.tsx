@@ -1,60 +1,75 @@
-"use client";
-
+import Image from "next/image";
+import Link from "next/link";
+import { EMAIL, EMAIL_URL, INSTAGRAM_URL, WHATSAPP_URL } from "@/lib/site";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className={styles.footer} id="contact">
+    <footer className={styles.footer}>
       <div className={styles.container}>
         <div className={styles.content}>
-          <div className={styles.section}>
-            <h3>ספירלה</h3>
+          <div className={styles.brand}>
+            <Image
+              className={styles.logo}
+              src="/spirala-logo.PNG"
+              alt="ספירלה"
+              width={526}
+              height={204}
+            />
             <p>ליווי מקצועי ורגיש לאימהות ותינוקות</p>
+            <p className={styles.tagline}>התפתחות • שינה • הורות</p>
           </div>
 
-          <div className={styles.section}>
-            <h4>קישורים</h4>
+          <nav className={styles.section} aria-label="ניווט בתחתית האתר">
+            <h3>ניווט</h3>
             <ul>
               <li>
-                <a href="https://www.instagram.com/spirala_bysapir/" target="_blank" rel="noopener noreferrer">
+                <Link href="/#about">אודות</Link>
+              </li>
+              <li>
+                <Link href="/#services">סדנאות והדרכות</Link>
+              </li>
+              <li>
+                <Link href="/#contact">צור קשר</Link>
+              </li>
+            </ul>
+          </nav>
+
+          <div className={styles.section}>
+            <h3>יצירת קשר</h3>
+            <ul>
+              <li>
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                  וואטסאפ
+                </a>
+              </li>
+              <li>
+                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
                   אינסטגרם
                 </a>
               </li>
               <li>
-                <a href="mailto:contact@sapirgerbi.com">דוא״ל</a>
-              </li>
-              <li>
-                <a href="https://wa.me/+972522215609" target="_blank" rel="noopener noreferrer">
-                  וואטסאפ
+                <a href={EMAIL_URL} dir="ltr" className={styles.email}>
+                  {EMAIL}
                 </a>
               </li>
             </ul>
           </div>
 
           <div className={styles.section}>
-            <h4>יצירת קשר</h4>
-            <p>נשמח לשמוע ממך!</p>
-            <a href="mailto:contact@sapirgerbi.com" className={styles.email}>
-              contact@sapirgerbi.com
-            </a>
-          </div>
-
-          <div className={styles.section}>
-            <h4>מידע משפטי</h4>
+            <h3>מידע משפטי</h3>
             <ul>
               <li>
-                <a href="/site-terms">תקנון האתר</a>
+                <Link href="/site-terms">תקנון האתר</Link>
               </li>
               <li>
-                <a href="/accessibility">הצהרת נגישות</a>
+                <Link href="/accessibility">הצהרת נגישות</Link>
               </li>
             </ul>
           </div>
         </div>
-
-        <div className={styles.divider}></div>
 
         <div className={styles.bottom}>
           <p>&copy; {currentYear} ספירלה. כל הזכויות שמורות.</p>

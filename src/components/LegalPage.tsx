@@ -13,11 +13,14 @@ type LegalPageProps = {
 export default function LegalPage({ title, children }: LegalPageProps) {
   return (
     <div className={styles.layout}>
+      <a className="skip-link" href="#main-content">
+        דילוג לתוכן העיקרי
+      </a>
       <Navbar />
-      <main className={styles.page}>
+      <main id="main-content" className={styles.page}>
         <article className={styles.content}>
           <Link className={styles.backLink} href="/">
-            חזרה לדף הבית
+            <span aria-hidden="true">→</span> חזרה לדף הבית
           </Link>
           <h1>{title}</h1>
           <div className={styles.body}>{children}</div>
